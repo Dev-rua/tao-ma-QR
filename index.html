@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Cute Version Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo"><i class="fa-solid fa-wand-magic-sparkles"></i> Mini QR Cute Pro</div>
+        <div>
+            <button class="btn-login">Đăng nhập</button>
+            <button class="btn-signup">Đăng ký</button>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        <div class="sidebar">
+            <h3>Loại QR Code</h3>
+            <button class="type-btn active" onclick="switchType('url')"><i class="fa-solid fa-link"></i> Link</button>
+            <button class="type-btn" onclick="switchType('text')"><i class="fa-solid fa-align-left"></i> Văn bản</button>
+            <button class="type-btn" onclick="switchType('wifi')"><i class="fa-solid fa-wifi"></i> WiFi</button>
+            <button class="type-btn" onclick="switchType('email')"><i class="fa-solid fa-envelope"></i> Email</button>
+        </div>
+
+        <div class="content-area">
+            <div id="form-url" class="input-section active">
+                <h2>QR cho Đường dẫn</h2>
+                <div class="form-group"><label>Dán link vào đây:</label><input type="text" id="inp-url" placeholder="https://..." onkeyup="updateQR()"></div>
+            </div>
+            <div id="form-text" class="input-section">
+                <h2>QR Văn bản</h2>
+                <div class="form-group"><label>Nhập lời nhắn:</label><textarea id="inp-text" rows="5" onkeyup="updateQR()"></textarea></div>
+            </div>
+            <div id="form-wifi" class="input-section">
+                <h2>QR WiFi</h2>
+                <div class="form-group"><label>Tên WiFi:</label><input type="text" id="inp-wifi-ssid" onkeyup="updateQR()"></div>
+                <div class="form-group"><label>Mật khẩu:</label><input type="text" id="inp-wifi-pass" onkeyup="updateQR()"></div>
+                <div class="form-group"><label>Bảo mật:</label><select id="inp-wifi-type" onchange="updateQR()"><option value="WPA">WPA/WPA2</option><option value="nopass">Không pass</option></select></div>
+            </div>
+            <div id="form-email" class="input-section">
+                <h2>QR Email</h2>
+                <div class="form-group"><label>Gửi đến:</label><input type="text" id="inp-email-to" onkeyup="updateQR()"></div>
+                <div class="form-group"><label>Nội dung:</label><textarea id="inp-email-body" onkeyup="updateQR()"></textarea></div>
+            </div>
+        </div>
+
+        <div class="design-sidebar">
+            <div class="preview-box">
+                <div id="qr-canvas"></div>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)"><span>🐼 Sticker Logo (Giữa)</span> <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body open">
+                        <div class="sticker-grid">
+                            <div class="sticker-btn" onclick="setSticker('')"><i class="fa-solid fa-ban"></i></div>
+                            <img class="sticker-btn" src="https://cdn-icons-png.flaticon.com/512/1864/1864514.png" onclick="setSticker(this.src)">
+                            <img class="sticker-btn" src="https://cdn-icons-png.flaticon.com/512/194/194279.png" onclick="setSticker(this.src)">
+                            <img class="sticker-btn" src="https://cdn-icons-png.flaticon.com/512/826/826955.png" onclick="setSticker(this.src)">
+                            <img class="sticker-btn" src="https://cdn-icons-png.flaticon.com/512/833/833472.png" onclick="setSticker(this.src)">
+                        </div>
+                        <div style="margin-top: 10px;">
+                             <p style="font-size:12px; color:#666; margin-bottom:5px;">Hoặc tải logo riêng:</p>
+                             <input type="file" id="inp-logo" accept="image/*" onchange="handleLogoUpload(event)">
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Màu sắc <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body">
+                        <div class="color-picker-wrapper"><input type="color" id="color-dots" value="#000000" oninput="updateQR()"> Mã QR</div>
+                        <div class="color-picker-wrapper"><input type="color" id="color-bg" value="#ffffff" oninput="updateQR()"> Nền đơn sắc</div>
+                         <p style="font-size:11px; color:#999; margin-top:5px;">(Màu nền đơn sắc sẽ bị ẩn nếu bạn chọn ảnh nền bên dưới)</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">Hình dáng <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="accordion-body">
+                        <div class="form-group">
+                            <select id="style-dots" onchange="updateQR()">
+                                <option value="square">Vuông</option>
+                                <option value="dots">Chấm tròn</option>
+                                <option value="rounded" selected>Bo góc (Cute)</option>
+                                <option value="classy">Sang trọng</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item" style="border-top: 2px solid var(--primary);">
+                    <div class="accordion-header" onclick="toggleAccordion(this)" style="background:#fff0f5; color: var(--primary);">
+                        <span>🖼️ Ảnh nền (Background)</span> <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-body open">
+                        <input type="file" id="inp-bg" accept="image/*" onchange="handleBgUpload(event)">
+                        <button onclick="clearBgImage()" style="margin-top:10px; padding: 5px 10px; border:1px solid #ddd; background:white; border-radius:5px; cursor:pointer; font-size: 12px;">Xóa ảnh nền</button>
+                        <p style="font-size:12px; color:#666; margin-top:10px;">Chọn ảnh để làm nền phía sau mã QR. Nên chọn ảnh sáng màu để dễ quét.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-download" onclick="downloadQR()">Tải xuống PNG</button>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script> 
+    
+    <script type="text/javascript" src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

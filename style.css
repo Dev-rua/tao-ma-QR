@@ -1,0 +1,68 @@
+:root { --primary: #ff6b6b; --bg: #fff0f3; --surface: #ffffff; --border: #ffccd5; --text: #4a4a4a; }
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background-color: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; }
+
+header { background: var(--surface); padding: 15px 40px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 24px; font-weight: 800; color: var(--primary); display: flex; gap: 10px; align-items: center; }
+.btn-login, .btn-signup { padding: 8px 16px; border-radius: 20px; cursor: pointer; border: 1px solid var(--border); background: white; }
+.btn-signup { background: var(--primary); color: white; border: none; }
+
+.main-wrapper { display: flex; flex: 1; overflow: hidden; }
+
+/* Sidebar Menu */
+.sidebar { width: 220px; background: var(--surface); border-right: 1px solid var(--border); padding: 20px; }
+.type-btn { width: 100%; padding: 12px; border: none; background: transparent; text-align: left; cursor: pointer; border-radius: 10px; display: flex; gap: 10px; align-items: center; color: var(--text); font-weight: 500; margin-bottom: 5px; }
+.type-btn:hover { background: #fff0f5; color: var(--primary); }
+.type-btn.active { background: var(--primary); color: white; }
+
+/* Content Area */
+.content-area { flex: 1; padding: 40px; overflow-y: auto; }
+.input-section { display: none; max-width: 500px; margin: 0 auto; }
+.input-section.active { display: block; animation: fadeIn 0.3s; }
+input[type=text], input[type=color], textarea, select, input[type=file] { width: 100%; padding: 12px; border: 2px solid var(--border); border-radius: 12px; margin-bottom: 15px; outline: none; }
+input:focus { border-color: var(--primary); }
+label { font-weight: 600; font-size: 14px; margin-bottom: 5px; display: block; }
+
+/* Design Sidebar (Thanh cuộn) */
+.design-sidebar {
+    width: 350px; background: var(--surface); border-left: 1px solid var(--border); padding: 20px;
+    display: block; height: 100%; overflow-y: scroll; padding-bottom: 50px;
+}
+
+/* Phần hiển thị QR & Ảnh nền */
+.preview-box {
+    background: white; padding: 20px; border-radius: 20px; border: 1px solid var(--border);
+    display: flex; justify-content: center; align-items: center;
+    min-height: 300px; margin-bottom: 20px; overflow: hidden;
+    box-shadow: 0 5px 15px rgba(255,107,107,0.1);
+}
+
+#qr-canvas {
+    width: 250px; height: 250px;
+    display: flex; justify-content: center; align-items: center;
+    border-radius: 15px;
+    /* Thuộc tính để ảnh nền hiển thị đẹp */
+    background-size: cover; background-position: center; background-repeat: no-repeat;
+}
+
+/* Accordion */
+.accordion { border: 1px solid var(--border); border-radius: 15px; overflow: hidden; margin-bottom: 20px; }
+.accordion-item { border-bottom: 1px solid var(--border); }
+.accordion-header { padding: 12px 15px; background: #fff5f7; cursor: pointer; font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; align-items: center;}
+.accordion-body { padding: 15px; display: none; background: white; }
+.accordion-body.open { display: block; }
+
+.sticker-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.sticker-btn { width: 100%; aspect-ratio: 1; object-fit: contain; padding: 5px; border: 1px solid #eee; border-radius: 8px; cursor: pointer; transition: 0.2s; }
+.sticker-btn:hover { border-color: var(--primary); transform: scale(1.1); background: #fff0f5; }
+
+.btn-download { background: var(--primary); color: white; border: none; padding: 15px; border-radius: 15px; font-weight: 700; cursor: pointer; width: 100%; }
+.btn-download:hover { opacity: 0.9; }
+
+/* Custom Scrollbar */
+.design-sidebar::-webkit-scrollbar { width: 10px; }
+.design-sidebar::-webkit-scrollbar-track { background: #f1f1f1; }
+.design-sidebar::-webkit-scrollbar-thumb { background: #ff6b6b; border-radius: 5px; }
+.design-sidebar::-webkit-scrollbar-thumb:hover { background: #d63031; }
+
+@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
